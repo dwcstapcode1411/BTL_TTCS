@@ -22,8 +22,8 @@ Dự án được tách làm 2 module độc lập:
 ## 🚀 Hướng Dẫn Cài Đặt (Dành cho máy tính mới)
 
 **Yêu cầu hệ thống:**
-- Python 3.9 trở lên.
-- Nên có Card đồ họa rời (NVIDIA) để chạy AI nhanh nhất. Nếu không có, hệ thống sẽ tự động dùng CPU (Sẽ mất 1-3 giây cho mỗi lần quét).
+- Phải cài đặt **Python 3.12** (Khuyến nghị) hoặc Python 3.9 - 3.11.
+- Nên có Card đồ họa rời (NVIDIA) để chạy AI nhanh nhất. Lõi AI đã được ép cứng tải bộ cài PyTorch CUDA 12.1 siêu tốc. Nếu không có GPU, hệ thống sẽ chạy bằng CPU (Sẽ mất 1-3 giây cho mỗi lần quét).
 
 **Bước cài đặt:**
 1. Mở thư mục dự án.
@@ -52,6 +52,7 @@ Hệ thống sẽ tự động:
 
 ## 🚨 Các Kịch Bản Nghiệp Vụ (Use Cases) đã Tích hợp
 - **Anti-Passback:** Một thẻ đã gửi xe vào bãi sẽ không thể được quét vào thêm một lần nào nữa.
+- **Unique License Plate (Chống trùng lặp):** Hệ thống sẽ rà soát và CHẶN mở barie nếu nhận diện được biển số vừa quét đang tồn tại bên trong bãi (phát hiện giả mạo biển số hoặc lỗi thẻ).
 - **Đối soát tự động:** Tự mở barie nếu sai lệch biển số (Vào/Ra) $\le 1$ ký tự.
 - **Cảnh báo Vàng:** Cảnh báo và chờ bảo vệ duyệt nếu sai lệch $= 2$ ký tự.
 - **Cảnh báo Đỏ:** Báo động và bắt bảo vệ xác nhận thủ công nếu phát hiện nghi vấn trộm xe (sai lệch $> 2$ ký tự).

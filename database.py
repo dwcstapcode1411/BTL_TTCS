@@ -40,6 +40,15 @@ def check_anti_passback(card_id: str) -> bool:
     conn.close()
     return row is not None
 
+def check_plate_in_lot(plate_text: str) -> bool:
+    """Kiểm tra biển số xe có đang trong bãi không. Trả về True nếu đang trong bãi."""
+    conn = get_db_connection()
+    c = conn.cursor()
+    c.execute("SELECT id FROM parking_logs WHERE plate_in = ? AND status = 1", (plate_text,))
+    row = c.fetchone()
+    conn.close()
+    return row is not None
+
 def check_in(card_id: str, plate_text: str, img_path: str, is_manual: bool = False):
     """Ghi log lượt VÀO mới"""
     conn = get_db_connection()

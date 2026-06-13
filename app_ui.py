@@ -181,6 +181,12 @@ class SmartParkingApp:
             self.root.after(0, self._handle_in_fallback, frames, card_id)
             return
             
+        if db.check_plate_in_lot(plate):
+            self.root.after(0, self._update_status, f"Từ chối VÀO: Biển {plate} đang trong bãi!", "red")
+            self.root.after(0, lambda: messagebox.showerror("Lỗi", f"Biển số {plate} hiện đã có trong bãi!\nPhát hiện nghi vấn dùng chung biển số hoặc thẻ bị lỗi hệ thống."))
+            self.root.after(0, self.refresh_table)
+            return
+            
         img_path = self.save_snapshot(frames, card_id)
         db.check_in(card_id, plate, img_path, False)
         
@@ -196,6 +202,13 @@ class SmartParkingApp:
             return
         
         plate = plate.strip().upper()
+        
+        if db.check_plate_in_lot(plate):
+            self._update_status(f"Từ chối VÀO: Biển {plate} đang trong bãi!", "red")
+            messagebox.showerror("Lỗi", f"Biển số {plate} hiện đã có trong bãi!\nPhát hiện nghi vấn dùng chung biển số hoặc thẻ bị lỗi hệ thống.")
+            self.refresh_table()
+            return
+            
         img_path = self.save_snapshot(frames, card_id)
         db.check_in(card_id, plate, img_path, True)
         

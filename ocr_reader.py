@@ -103,11 +103,15 @@ class OCRReader:
                 
         return postprocess(best_winner, is_two_line)
 
-    def detect_and_read(self, plate_bgr: np.ndarray, variants: list, wh: float, return_debug: bool = False) -> tuple:
+    def detect_and_read(self, plate_bgr: np.ndarray, variants: list, wh: float, return_debug: bool = False, force_two_line: bool = None) -> tuple:
         """
-        Đọc OCR từ 14 biến thể và Voting.
+        Đọc OCR từ các biến thể và Voting.
         """
-        is_two_line = wh < 2.0
+        if force_two_line is not None:
+            is_two_line = force_two_line
+        else:
+            is_two_line = wh < 2.0
+            
         cands = self.read_all_variants(variants)
         best_text = self.vote_best(cands, is_two_line)
         

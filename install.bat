@@ -3,8 +3,8 @@ echo ===================================================
 echo   CAI DAT HE THONG SMART PARKING (MICROSERVICE)
 echo ===================================================
 echo.
-echo 1. Dang tao moi truong ao (virtual environment)...
-python -m venv env
+echo 1. Tao moi truong ao (Virtual Environment) voi Python 3.12...
+py -3.12 -m venv env
 
 echo 2. Dang kich hoat moi truong ao va cai dat thu vien...
 call env\Scripts\activate.bat

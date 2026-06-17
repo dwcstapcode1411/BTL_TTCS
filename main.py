@@ -211,7 +211,7 @@ if __name__ == "__main__":
     # Ví dụ: TARGET_FILE = "uploads/1.mp4" hoặc "uploads/13.jpg"
     # Nếu để trống (TARGET_FILE = ""), hệ thống sẽ quét HÀNG LOẠT toàn bộ thư mục.
     
-    TARGET_FILE = "uploads/21.jpg"  # <--- ĐIỀN TÊN FILE CỦA BẠN VÀO ĐÂY
+    TARGET_FILE = "uploads/22.jpg"  # <--- ĐIỀN TÊN FILE CỦA BẠN VÀO ĐÂY
     
     # ====================================================================
 
